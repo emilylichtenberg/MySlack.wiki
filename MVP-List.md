@@ -18,6 +18,7 @@ MySlack is a clone of Slack - an online platform that allows teams to connect an
 - User can edit or delete messages they sent
 - User cannot edit or delete messages another user sent
 - User can upload file or image in a message
+- User will have left hand nav to see all active chats
 
 ### 4. Live Chat (3 days)
 - Multiple users can interact and send messages in real time

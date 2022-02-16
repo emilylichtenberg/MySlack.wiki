@@ -1,24 +1,13 @@
-users
-- id
-- username?
-- first name
-- last name
-- title
-- email
-- password_digest
-- session_token
-- created at
-- updated at
-- 
+# Schema
 
-|  asdasd |   |   |   |   |
-|---|---|---|---|---|
-|   |   |   |   |   |
-|   |   |   |   |   |
-|   | asdasd  |   |   |   |
-|   |   |   |   |   |
-|   |   |   |  asdasd |   |
-|   |   |   |   |   |
-|   |   |   |   |   |
-|   |   |   |   |   |
-
+## `users`
+| **column_name**   | **data_type** | **details**               |
+|-------------------|---------------|---------------------------|
+| `id`              | integer       | not null, primary key     |
+| `full_name`       | string        | not null                  |
+| `display_name`    | string        | not null                  |
+| `title`           | string        |                           |
+| `password_digest` | string        | not null                  |
+| `session_token`   | string        | not null, indexed, unique |
+| `created_at`      | datetime      | not null                  |
+| `updated_at`      | datetime      | not null                  |

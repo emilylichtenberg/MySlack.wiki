@@ -35,12 +35,26 @@
 - workspaces can have many users
 
 ## `messages`
-| **column_name**     | **data_type** | **details**             |
-|---------------------|---------------|-------------------------|
-| `id`                | integer       | not null, primary key   |
-| `body`              | text          | not null                |
-| `sender_id`         | integer       | not null, foreign key   |
-| `channel_id`        | integer       | not null, foreign key   |
-| `direct_message_id` | integer       | not null, foreign key   |
-| `created_at`        | datetime      | not null                |
-| `updated_at`        | datetime      | not null                |
+| **column_name** | **data_type** | **details**           |
+|-----------------|---------------|-----------------------|
+| `id`            | integer       | not null, primary key |
+| `body`          | text          | not null              |
+| `sender_id`     | integer       | not null, foreign key |
+| `message_type`  | string        | not null, indexed     |
+| `message_id`    | integer       | not null, foreign key |
+| `created_at`    | datetime      | not null              |
+| `updated_at`    | datetime      | not null              |
+- `sender_id` refers to `users` table `id`
+- validation on `message_type`: `channel` `direct_message` `group_message`
+- `message_id` refers to primary key in the message type's table
+
+## `channels`
+| **column_name** | **data_type** | **details**           |
+|-----------------|---------------|-----------------------|
+| `id`            | integer       | not null, primary key |
+| `name`          | text          | not null, indexed     |
+| `description`   | string        |                       |
+| `private`       | boolean       | not null              |
+| `admin_id`      | integer       | not null, foreign key |
+| `created_at`    | datetime      | not null              |
+| `updated_at`    | datetime      | not null              |

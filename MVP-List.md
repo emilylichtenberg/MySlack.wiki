@@ -7,10 +7,10 @@ MySlack is a clone of Slack - an online platform that allows teams to connect an
 ### 2. Splash/Authentication (2 days)
 - Landing page that will allow logged out user to log in or sign up and logged in users to see all workspaces
 - Landing page will have demo log in with App Academy Workspace as default
-- Log process will have authentication so user cannot access workspaces they are not a part of and must be signed up before logging in
-- User must be logged in to see any features
+- Login process will have authentication so user cannot access workspaces they are not a part of and must be signed up before logging in
+- User must be logged in to see any features of the app
 
-### 3. Direct Messages (3 days)
+### 3. Direct Messages (3.5 days)
 - User can browse list of all other users in the workspace
 - User can send a message to another user in the workspace
 - User can receive a message from another user in the workspace
@@ -18,7 +18,7 @@ MySlack is a clone of Slack - an online platform that allows teams to connect an
 - User cannot edit or delete messages another user sent
 - User can upload file or image in a message
 
-### 4. Channels (1 day)
+### 4. Channels (1.5 days)
 - User can browse list of all channels in the workspace
 - User can preview messages in public channels but cannot preview messages of private channels
 - User can join public channel and have same functionality of direct messages
@@ -28,8 +28,9 @@ MySlack is a clone of Slack - an online platform that allows teams to connect an
 - Thread will track all responses related to a single message
 - A response in a thread will have same functionality as messages in Direct Message
 
-### 6. Reactions (3 days)
+### 6. Reactions (2 days)
 - User can add any number of emoji reactions to any message
+- Multiple users can react with same emoji
 - User can select from pre-populated list of emojis or create their own
 
 ### 7. Production README (.5 days)

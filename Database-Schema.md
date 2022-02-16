@@ -12,3 +12,22 @@
 | `created_at`      | datetime      | not null                  |
 | `updated_at`      | datetime      | not null                  |
 
+## `workspaces`
+| **column_name** | **data_type** | **details**           |
+|-----------------|---------------|-----------------------|
+| `id`            | integer       | not null, primary key |
+| `name`          | string        | not null              |
+| `created_at`    | datetime      | not null              |
+| `updated_at`    | datetime      | not null              |
+
+## `user_workspace_joins`
+| **column_name** | **data_type** | **details**           |
+|-----------------|---------------|-----------------------|
+| `id`            | integer       | not null, primary key |
+| `user_id`       | integer       | not null, foreign key |
+| `workspace_id`  | integer       | not null, foreign key |
+| `created_at`    | datetime      | not null              |
+| `updated_at`    | datetime      | not null              |
+- joins table between users and workspaces
+- user can belong to many workspaces
+- workspaces can have many users

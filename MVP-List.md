@@ -17,11 +17,6 @@ MySlack is a clone of Slack - an online platform that allows teams to connect an
 - User can edit or delete messages they sent
 - User cannot edit or delete messages another user sent
 - User can upload file or image in a message
-- User can respond to a message by starting a thread
-- Thread will track all responses related to a single message
-- User can add any number of emoji reactions to any message
-- Multiple users can react with same emoji
-- User can select from pre-populated list of emojis or create their own
 
 ### 4. Channels (1.5 days)
 - User can browse list of all channels in the workspace
@@ -45,4 +40,14 @@ MySlack is a clone of Slack - an online platform that allows teams to connect an
 - Direct Messages, Group Messages and Channels will show if the search is relevant
 
 ### Notifications
-- User will receive notification (sound and 
+- User will receive notification (sound and visual) when they receive a message
+- Notification will be different if received from Direct Message vs Channel
+
+### Threads
+- User can respond to a message by starting a thread
+- Thread will track all responses related to a single message
+
+### Reactions/Emojis
+- User can add any number of emoji reactions to any message
+- Multiple users can react with same emoji
+- User can select from pre-populated list of emojis or create their own

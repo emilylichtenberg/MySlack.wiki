@@ -10,35 +10,39 @@ MySlack is a clone of Slack - an online platform that allows teams to connect an
 - Login process will have authentication so user cannot access workspaces they are not a part of and must be signed up before logging in
 - User must be logged in to see any features of the app
 
-### 3. Direct Messages (3.5 days)
+### 3. Direct Messages (4 days)
 - User can browse list of all other users in the workspace
 - User can send a message to another user in the workspace
 - User can receive a message from another user in the workspace
 - User can edit or delete messages they sent
 - User cannot edit or delete messages another user sent
 - User can upload file or image in a message
+- User can respond to a message by starting a thread
+- Thread will track all responses related to a single message
+- User can add any number of emoji reactions to any message
+- Multiple users can react with same emoji
+- User can select from pre-populated list of emojis or create their own
 
 ### 4. Channels (1.5 days)
 - User can browse list of all channels in the workspace
 - User can preview messages in public channels but cannot preview messages of private channels
 - User can join public channel and have same functionality of direct messages
+- User already in channel can invite other user to join
 
-### 5. Threads (2 days)
-- User can respond to a message by starting a thread
-- Thread will track all responses related to a single message
-- A response in a thread will have same functionality as messages in Direct Message
+### 5. Live Chat (2 days)
+- Multiple 
 
-### 6. Reactions (2 days)
-- User can add any number of emoji reactions to any message
-- Multiple users can react with same emoji
-- User can select from pre-populated list of emojis or create their own
+### 6. Group Messages (1 day)
+- Same functionality as direct messages but can be between multiple users
+- Users not part of the group message will not be able to browse the chat
+- User cannot be added to group message after it has been created
 
 ### 7. Production README (.5 days)
 
 # Bonus
-### Group Messages
-- Same functionality as direct messages but can be between multiple users.  Different from channels because other users cannot view
-
 ### Search Messages
 - User can search by content in a specific message
 - Direct Messages, Group Messages and Channels will show if the search is relevant
+
+### Notifications
+- User will receive notification (sound and 

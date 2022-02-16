@@ -25,7 +25,7 @@ MySlack is a clone of Slack - an online platform that allows teams to connect an
 - If not in the active chat, user will receive notification (bonus)
 - Live chat messaging will follow same functionality listed under Direct Messages
 
-### 5. Channels (1.5 days)
+### 5. Channels (2 days)
 - User can browse list of all channels in the workspace
 - User can preview messages in public channels but cannot preview messages of private channels
 - User can join public channel and have same functionality of direct messages

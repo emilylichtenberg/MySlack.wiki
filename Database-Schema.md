@@ -22,17 +22,16 @@
 | `updated_at`    | datetime      | not null              |
 - `admin_id` refers to `users` table
 
-## `user_workspace_joins`
+## `channels`
 | **column_name** | **data_type** | **details**           |
 |-----------------|---------------|-----------------------|
 | `id`            | integer       | not null, primary key |
-| `user_id`       | integer       | not null, foreign key |
-| `workspace_id`  | integer       | not null, foreign key |
+| `name`          | text          | not null, indexed     |
+| `description`   | string        |                       |
+| `private`       | boolean       | not null              |
+| `admin_id`      | integer       | not null, foreign key |
 | `created_at`    | datetime      | not null              |
 | `updated_at`    | datetime      | not null              |
-- joins table between users and workspaces
-- user can belong to many workspaces
-- workspaces can have many users
 
 ## `messages`
 | **column_name** | **data_type** | **details**           |
@@ -48,13 +47,14 @@
 - validation on `message_type`: `channel` `direct_message` `group_message`
 - `message_id` refers to primary key in the message type's table
 
-## `channels`
+## `user_workspace_joins`
 | **column_name** | **data_type** | **details**           |
 |-----------------|---------------|-----------------------|
 | `id`            | integer       | not null, primary key |
-| `name`          | text          | not null, indexed     |
-| `description`   | string        |                       |
-| `private`       | boolean       | not null              |
-| `admin_id`      | integer       | not null, foreign key |
+| `user_id`       | integer       | not null, foreign key |
+| `workspace_id`  | integer       | not null, foreign key |
 | `created_at`    | datetime      | not null              |
 | `updated_at`    | datetime      | not null              |
+- joins table between users and workspaces
+- user can belong to many workspaces
+- workspaces can have many users

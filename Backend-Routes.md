@@ -13,13 +13,13 @@
 * `POST /api/session` - log in
 * `DELETE /api/session` - log out
 
-### `chirps`
-* `GET /api/chirps` - returns relevant chirps (filtered by `data`/`params`)
-* `GET /api/chirps/:id` - returns specific chirp (along with relevant likes)
-* `POST /api/chirps` - create a chirp
-* `PATCH /api/chirps/:id` - edit a chirp
-* `DELETE /api/chirps/:id` - delete a chirp
+### `messages`
+* `GET /api/messages` - returns relevant messages in search (bonus)
 
-### `likes`
-* `POST /api/likes` - like a chirp
-* `DELETE /api/likes/:id` - unlike a chirp
+### `workspaces`
+* `GET /api/workspaces` - browse all workspaces; association to channels, DMs, messages
+
+
+### `reactions` (bonus)
+* `POST /api/reactions` - create reaction/add emoji to a message
+* `DELETE /api/reactions/:id` - remove reaction/emoji from a message

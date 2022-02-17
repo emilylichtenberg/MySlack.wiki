@@ -41,19 +41,22 @@
 | `updated_at`    | datetime      | not null              |
 - `direct_messages` can be between 2 and 9 users
 
+
 ## `messages`
-| **column_name** | **data_type** | **details**           |
-|-----------------|---------------|-----------------------|
-| `id`            | integer       | not null, primary key |
-| `body`          | text          | not null              |
-| `sender_id`     | integer       | not null, foreign key |
-| `message_type`  | string        | not null, indexed     |
-| `message_id`    | integer       | not null, foreign key |
-| `created_at`    | datetime      | not null              |
-| `updated_at`    | datetime      | not null              |
+| **column_name**     | **data_type** | **details**           |
+|---------------------|---------------|-----------------------|
+| `id`                | integer       | not null, primary key |
+| `body`              | text          | not null              |
+| `sender_id`         | integer       | not null, foreign key |
+| `message_type`      | string        | not null, indexed     |
+| `message_id`        | integer       | not null, foreign key |
+| `parent_message_id` | integer       | not null, foreign key |
+| `created_at`        | datetime      | not null              |
+| `updated_at`        | datetime      | not null              |
 - `sender_id` refers to `users` table `id`
 - validation on `message_type`: `channel` `direct_message`
 - `message_id` refers to primary key in the message type's table
+- `parent_message_id` is a self-referential foreign key used for threads in bonus
 - **should message_type and message_id be moved to a separate joins table
 
 ## `user_workspace_joins`

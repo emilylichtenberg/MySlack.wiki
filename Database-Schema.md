@@ -33,6 +33,14 @@
 | `created_at`    | datetime      | not null              |
 | `updated_at`    | datetime      | not null              |
 
+## `direct_messages`
+| **column_name** | **data_type** | **details**           |
+|-----------------|---------------|-----------------------|
+| `id`            | integer       | not null, primary key |
+| `created_at`    | datetime      | not null              |
+| `updated_at`    | datetime      | not null              |
+- `direct_messages` can be between 2 and 9 users
+
 ## `messages`
 | **column_name** | **data_type** | **details**           |
 |-----------------|---------------|-----------------------|
@@ -44,8 +52,9 @@
 | `created_at`    | datetime      | not null              |
 | `updated_at`    | datetime      | not null              |
 - `sender_id` refers to `users` table `id`
-- validation on `message_type`: `channel` `direct_message` `group_message`
+- validation on `message_type`: `channel` `direct_message`
 - `message_id` refers to primary key in the message type's table
+- **should message_type and message_id be moved to a separate joins table
 
 ## `user_workspace_joins`
 | **column_name** | **data_type** | **details**           |
@@ -58,3 +67,17 @@
 - joins table between users and workspaces
 - user can belong to many workspaces
 - workspaces can have many users
+
+## `user_location_joins`
+| **column_name**     | **data_type** | **details**           |
+|---------------------|---------------|-----------------------|
+| `id`                | integer       | not null, primary key |
+| `user_id`           | integer       | not null, foreign key |
+| `direct_message_id` | integer       | foreign key           |
+| `channel_id`        | integer       | foreign key           |
+| `created_at`        | datetime      | not null              |
+| `updated_at`        | datetime      | not null              |
+- `user_id` refers to `users` table `id`
+- `direct_message_id` refers to `direct_messages` table `id`
+- `channel_id` refers to `channels` table `id`
+- each row can have either `direct_message_id` or `channel_id` but not both

@@ -41,7 +41,6 @@
 | `updated_at`    | datetime      | not null              |
 - `direct_messages` can be between 2 and 9 users
 
-
 ## `messages`
 | **column_name**     | **data_type** | **details**           |
 |---------------------|---------------|-----------------------|
@@ -84,3 +83,15 @@
 - `direct_message_id` refers to `direct_messages` table `id`
 - `channel_id` refers to `channels` table `id`
 - each row can have either `direct_message_id` or `channel_id` but not both
+
+## `reactions`
+| **column_name** | **data_type** | **details**           |
+|-----------------|---------------|-----------------------|
+| `id`            | integer       | not null, primary key |
+| `alias`         | string        | not null              |
+| `user_id`       | integer       | not null, foreign key |
+| `message_id`    | integer       | not null, foreign key |
+| `created_at`    | datetime      | not null              |
+| `updated_at`    | datetime      | not null              |
+- `user_id` refers to `users` table `id`
+- `message_id` refers to `messages` table `id`

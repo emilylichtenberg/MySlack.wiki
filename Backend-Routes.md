@@ -14,11 +14,17 @@
 * `DELETE /api/session` - log out
 
 ### `messages`
-* `GET /api/messages` - returns relevant messages in search (bonus)
+<!-- * `GET /api/messages` - returns relevant messages in search (bonus) -->
+* `POST /api/message` - create message
+* `DELETE /api/messages/:id` - delete message
+* `PATCH /api/messages/:id` - update message
 
-### `workspaces`
-* `GET /api/workspaces` - browse all workspaces; association to channels, DMs, messages
-
+## `chats`
+* `POST /api/chats` - create chat
+* `PATCH /api/chats/:id` - update chat (only for type=channel, admin=current_user)
+* `DELETE /api/chats/:id` - delete chat (only for type=channel, admin=current_user)
+<!-- ### `workspaces`
+* `GET /api/workspaces` - browse all workspaces; association to channels, DMs, messages -->
 
 ### `reactions` (bonus)
 * `POST /api/reactions` - create reaction/add emoji to a message

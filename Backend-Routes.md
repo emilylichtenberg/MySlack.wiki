@@ -19,7 +19,7 @@
 * `DELETE /api/messages/:id` - delete message
 * `PATCH /api/messages/:id` - update message
 
-## `chats`
+### `chats`
 * `POST /api/chats` - create chat
 * `PATCH /api/chats/:id` - update chat (only for type=channel, admin=current_user)
 * `DELETE /api/chats/:id` - delete chat (only for type=channel, admin=current_user)

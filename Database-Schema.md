@@ -70,7 +70,7 @@
 | `admin_id`      | integer       | foreign key           |
 | `created_at`    | datetime      | not null              |
 | `updated_at`    | datetime      | not null              |
-- ```Ruby
+```ruby
 validates :name, :description, :private, presence: true, if: is_channel?
 def is_channel?
 

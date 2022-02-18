@@ -1,5 +1,92 @@
 # Schema
 
+## `workspaces`
+| **column_name** | **data_type** | **details**           |
+|-----------------|---------------|-----------------------|
+| `id`            | integer       | not null, primary key |
+| `name`          | string        | not null              |
+| `admin_id`      | integer       | not null, foreign key |
+| `created_at`    | datetime      | not null              |
+| `updated_at`    | datetime      | not null              |
+* `admin_id` points to `users` table
+* a workspace `belongs_to` an admin
+* a workspace `has_many` users
+
+## `users`
+| **column_name**   | **data_type** | **details**               |
+|-------------------|---------------|---------------------------|
+| `id`              | integer       | not null, primary key     |
+| `email`           | string        | not null, indexed         |
+| `display_name`    | string        | not null                  |
+| `title`           | string        |                           |
+| `status`          | string        |                           |
+| `password_digest` | string        | not null                  |
+| `session_token`   | string        | not null, indexed, unique |
+| `created_at`      | datetime      | not null                  |
+| `updated_at`      | datetime      | not null                  |
+* a user `has_many` workspaces (potential as admin)
+* a user `has_many` workspaces (as regular user)
+* a user `has_many` messages
+
+## `subscriptions` - not final name
+| **column_name** | **data_type** | **details**           |
+|-----------------|---------------|-----------------------|
+| `id`            | integer       | not null, primary key |
+| `user_id`       | integer       | not null, foreign key |
+| `workspace_id`  | integer       | not null, foreign key |
+| `created_at`    | datetime      | not null              |
+| `updated_at`    | datetime      | not null              |
+* `user_id` points to `users` table
+* `workspace_id` points to `workspaces` table
+* a subscription `belongs_to` a user
+* a subscription `belongs_to` a workspace
+
+## `messages`
+| **column_name**     | **data_type** | **details**           |
+|---------------------|---------------|-----------------------|
+| `id`                | integer       | not null, primary key |
+| `body`              | text          | not null              |
+| `chat_id`           | integer       | not null, foreign key |
+| `sender_id`         | integer       | not null, foreign key |
+| `parent_message_id` | integer       | foreign key           |
+| `created_at`        | datetime      | not null              |
+| `updated_at`        | datetime      | not null              |
+* `chat_id` points to `chats` table *****STILL NEED TO ADD ON CHATS
+* `sender_id` points to `users` table
+* `parent_message_id` points to current `messages` table
+* a message `belongs_to` a chat
+* a message `belongs_to` a user
+* a message `belongs_to` a parent message (if root message, foreign key blank or self?)
+* a messages `has_many` responses
+
+## `chats`
+| **column_name** | **data_type** | **details**           |
+|-----------------|---------------|-----------------------|
+| `id`            | integer       | not null, primary key |
+| `type`          | string        | not null              |
+| `name`          | string        |                       |
+| `description`   | string        |                       |
+| `private`       | boolean       |                       |
+| `admin_id`      | integer       | foreign key           |
+| `created_at`    | datetime      | not null              |
+| `updated_at`    | datetime      | not null              |
+- ```Ruby
+validates :name, :description, :private, presence: true, if: is_channel?
+def is_channel?
+
+end
+```
+
+
+
+
+
+
+
+
+
+----
+The below is an initial proposal that has since been updated
 ## `users`
 | **column_name**   | **data_type** | **details**               |
 |-------------------|---------------|---------------------------|

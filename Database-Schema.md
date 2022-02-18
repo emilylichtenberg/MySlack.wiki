@@ -27,6 +27,9 @@
 * a user `has_many` workspaces (potential as admin)
 * a user `has_many` workspaces (as regular user)
 * a user `has_many` messages
+* a user `has_many` chats (as channel admin)
+* a user `has_many` chats `through` conversations
+* a user `has_many` reactions
 
 ## `subscriptions` - not final name
 | **column_name** | **data_type** | **details**           |
@@ -57,7 +60,8 @@
 * a message `belongs_to` a chat
 * a message `belongs_to` a user
 * a message `belongs_to` a parent message (if root message, foreign key blank or self?)
-* a messages `has_many` responses
+* a message `has_many` responses
+* a message `has_many` reactions
 
 ## `chats`
 | **column_name** | **data_type** | **details**           |
@@ -79,13 +83,34 @@ end
 ```
 * `admin_id` points to `users` table
 * a chat `belongs_to` an admin (if channel)
+* a chat `has_many` users `through` conversations
 
+## `conversations`
+| **column_name** | **data_type** | **details**           |
+|-----------------|---------------|-----------------------|
+| `id`            | integer       | not null, primary key |
+| `chat_id`       | integer       | not null, foreign key |
+| `user_id`       | integer       | not null, foreign key |
+| `created_at`    | datetime      | not null              |
+| `updated_at`    | datetime      | not null              |
+* `chat_id` points to `chats` table
+* `user_id` points to `users` table
+* a conversation `belongs_to` a chat
+* a conversation `belongs_to` a user
 
-
-
-
-
-
+## `reactions`
+| **column_name** | **data_type** | **details**           |
+|-----------------|---------------|-----------------------|
+| `id`            | integer       | not null, primary key |
+| `alias`         | string        | not null              |
+| `message_id`    | integer       | not null, foreign key |
+| `reactor_id`    | integer       | not null, foreign key |
+| `created_at`    | datetime      | not null              |
+| `updated_at`    | datetime      | not null              |
+* `message_id` points to `messages` table
+* `reactor_id` points to `users` table
+* a reaction `belongs_to` a message
+* a reaction `belongs_to` a reactor
 
 ----
 The below is an initial proposal that has since been updated

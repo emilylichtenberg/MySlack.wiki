@@ -71,12 +71,14 @@
 | `created_at`    | datetime      | not null              |
 | `updated_at`    | datetime      | not null              |
 ```ruby
-validates :name, :description, :private, presence: true, if: is_channel?
+validates :name, :description, :private, admin_id, presence: true, if: is_channel?
+validates :name, uniqueness: true, if: is_channel?
 def is_channel?
-
+     chat.type == `channel`
 end
 ```
-
+* `admin_id` points to `users` table
+* a chat `belongs_to` an admin (if channel)
 
 
 

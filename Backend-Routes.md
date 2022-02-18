@@ -4,22 +4,26 @@
 * `GET /` - `StaticPagesController#root`
 
 ## API Endpoints
+### `session`
+* `POST /api/session` - log in
+* `DELETE /api/session` - log out
+
+### `workspaces`
+* `POST /api/workspaces` - create workspace
+* `DELETE /api/workspaces/:id` - delete workspace
+
 ### `users`
 * `GET /api/users` - returns the user information for search
 * `POST /api/users` - sign up
 * `PATCH /api/users/:id` - update user information
 
-### `session`
-* `POST /api/session` - log in
-* `DELETE /api/session` - log out
-
 ### `messages`
-<!-- * `GET /api/messages` - returns relevant messages in search (bonus) -->
+* `GET /api/messages` - returns messages (filtered by data/params)
 * `POST /api/message` - create message
 * `DELETE /api/messages/:id` - delete message
 * `PATCH /api/messages/:id` - update message
 
-### `chats`
+## `chats`
 * `POST /api/chats` - create chat
 * `PATCH /api/chats/:id` - update chat (only for type=channel, admin=current_user)
 * `DELETE /api/chats/:id` - delete chat (only for type=channel, admin=current_user)

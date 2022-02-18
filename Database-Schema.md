@@ -54,7 +54,7 @@
 | `parent_message_id` | integer       | foreign key           |
 | `created_at`        | datetime      | not null              |
 | `updated_at`        | datetime      | not null              |
-* `chat_id` points to `chats` table *****STILL NEED TO ADD ON CHATS
+* `chat_id` points to `chats` table
 * `sender_id` points to `users` table
 * `parent_message_id` points to current `messages` table
 * a message `belongs_to` a chat
@@ -83,6 +83,7 @@ end
 ```
 * `admin_id` points to `users` table
 * a chat `belongs_to` an admin (if channel)
+* a chat `has_many` messages
 * a chat `has_many` users `through` conversations
 
 ## `conversations`

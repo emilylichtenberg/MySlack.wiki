@@ -1,5 +1,7 @@
 Welcome to the MySlack wiki!
 
+[placeholder link for live page]()
+
 - [MVP List](https://github.com/emilylichtenberg/MySlack/wiki/MVP-List)
 - [Database Schema](https://github.com/emilylichtenberg/MySlack/wiki/Database-Schema)
 - [Backend Routes](https://github.com/emilylichtenberg/MySlack/wiki/Backend-Routes)

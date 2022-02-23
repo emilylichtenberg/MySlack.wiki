@@ -98,6 +98,7 @@
                     description: null,
                     private: true,
                     adminId: null,
+                    workspace_id: 1,
                     messages: [2,3]
                 },
                 2: {
@@ -107,6 +108,7 @@
                     description: 'channel for the nov 2021 cohort',
                     private: false,
                     adminId: 1,
+                    workspace_id: 1,
                     messages: [1]
                 }
             },

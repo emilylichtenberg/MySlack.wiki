@@ -11,6 +11,7 @@
 * `admin_id` points to `users` table
 * a workspace `belongs_to` an admin
 * a workspace `has_many` users
+* a workspace `has_many` chats
 
 ## `users`
 | **column_name**   | **data_type** | **details**               |
@@ -72,6 +73,7 @@
 | `description`   | string        |                       |
 | `private`       | boolean       |                       |
 | `admin_id`      | integer       | foreign key           |
+| `workspace_id`  | integer       | foreign key           |
 | `created_at`    | datetime      | not null              |
 | `updated_at`    | datetime      | not null              |
 ```ruby
@@ -83,6 +85,7 @@ end
 ```
 * `admin_id` points to `users` table
 * a chat `belongs_to` an admin (if channel)
+* a chat `belongs_to` a workspace
 * a chat `has_many` messages
 * a chat `has_many` users `through` conversations
 
